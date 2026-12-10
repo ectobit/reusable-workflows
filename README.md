@@ -190,7 +190,7 @@ jobs:
     uses: ectobit/reusable-workflows/.github/workflows/go-dependency-diff.yaml@main
     with:
       runner: '["self-hosted","linux","emaia"]'
-      go-version: 1.27.4
+      go-version: 1.27.5
       go-toolchain: local
       go-mod-file: backend/go.mod
       fail-on-changes: false
