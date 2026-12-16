@@ -200,7 +200,7 @@ class RunnerToolsContract(unittest.TestCase):
 
     def test_builder_requires_name_and_capabilities(self):
         self.tool('docker', '''printf '%s\n' "$*" >> "$TOOL_LOG"
-if [ "$2" = version ]; then echo 'github.com/docker/buildx v0.38.0'; exit 0; fi
+if [ "$2" = version ]; then echo 'github.com/docker/buildx v0.39.1'; exit 0; fi
 printf '%s\n' "$TEST_BUILDER_INFO"
 ''')
         info = 'Name: fixture\nPlatforms: linux/arm64*, linux/amd64, linux/amd64/v2\n'
@@ -222,7 +222,7 @@ printf '%s\n' "$TEST_BUILDER_INFO"
         self.assertNotIn('rm ', log)
 
     def test_hadolint_preserves_flags_and_failure(self):
-        self.tool('hadolint', '''if [ "$1" = --version ]; then echo "Haskell Dockerfile Linter ${TEST_HADOLINT_VERSION:-2.15.1}"; exit "${TEST_VERSION_STATUS:-0}"; fi
+        self.tool('hadolint', '''if [ "$1" = --version ]; then echo "Haskell Dockerfile Linter ${TEST_HADOLINT_VERSION:-2.16.1}"; exit "${TEST_VERSION_STATUS:-0}"; fi
 printf '%s\n' "$HADOLINT_IGNORE" "$HADOLINT_FAILURE_THRESHOLD" "$@" > "$TOOL_LOG"
 exit "${TEST_LINT_STATUS:-0}"
 ''')
@@ -242,8 +242,8 @@ exit "${TEST_LINT_STATUS:-0}"
                                          **env, TEST_VERSION_STATUS='1').returncode, 0)
 
     def test_helm_uses_runner_version(self):
-        self.tool('helm', 'echo "${TEST_HELM_VERSION:-v4.3.1}"; exit "${TEST_VERSION_STATUS:-0}"\n')
-        for version in ['v4.3.1', 'v99.0.0']:
+        self.tool('helm', 'echo "${TEST_HELM_VERSION:-v4.3.3}"; exit "${TEST_VERSION_STATUS:-0}"\n')
+        for version in ['v4.3.3', 'v99.0.0']:
             result = self.run_step('chart.yaml', 'Verify preinstalled Helm', TEST_HELM_VERSION=version)
             self.assertEqual(result.returncode, 0, result.stderr)
             self.assertIn(version, result.stdout)

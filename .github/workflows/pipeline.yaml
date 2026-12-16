@@ -38,5 +38,5 @@ jobs:
       - name: Test preinstalled tools and frontend workflow
         run: |
           python3 -m venv /tmp/workflow-contracts
-          /tmp/workflow-contracts/bin/pip install PyYAML==6.0.4
+          /tmp/workflow-contracts/bin/pip install PyYAML==6.0.5
           /tmp/workflow-contracts/bin/python test/runner-tools-contract.py
