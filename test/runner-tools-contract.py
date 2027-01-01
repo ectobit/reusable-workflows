@@ -222,7 +222,7 @@ printf '%s\n' "$TEST_BUILDER_INFO"
         self.assertNotIn('rm ', log)
 
     def test_hadolint_preserves_flags_and_failure(self):
-        self.tool('hadolint', '''if [ "$1" = --version ]; then echo "Haskell Dockerfile Linter ${TEST_HADOLINT_VERSION:-2.16.1}"; exit "${TEST_VERSION_STATUS:-0}"; fi
+        self.tool('hadolint', '''if [ "$1" = --version ]; then echo "Haskell Dockerfile Linter ${TEST_HADOLINT_VERSION:-2.20.0}"; exit "${TEST_VERSION_STATUS:-0}"; fi
 printf '%s\n' "$HADOLINT_IGNORE" "$HADOLINT_FAILURE_THRESHOLD" "$@" > "$TOOL_LOG"
 exit "${TEST_LINT_STATUS:-0}"
 ''')
